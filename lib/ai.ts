@@ -32,16 +32,30 @@ export async function interpretBazi(baziData: {
   bodyStrength: string;
   yongShen: string[];
   shiShen: string[];
+  gender?: string;
 }) {
+  const genderText = baziData.gender === "female" ? "女命" : "男命";
   const prompt = `施主请看，此为排盘结果：
 
+性别：${genderText}
 四柱八字：${baziData.bazi.join(" ")}
 五行分布：木${baziData.wuXing["木"]} 火${baziData.wuXing["火"]} 土${baziData.wuXing["土"]} 金${baziData.wuXing["金"]} 水${baziData.wuXing["水"]}
 日主强弱：${baziData.bodyStrength}
 喜用神：${baziData.yongShen.join(" ")}
 十神：${baziData.shiShen.join(" ")}
 
-请道长为施主详细批命，从命格特征、性格特点、事业财运、感情婚姻、健康运势等方面指点迷津。`;
+请道长为施主详细批命。注意区分男命女命的不同解读：
+- 男命以财星为妻、官星为子，注重事业财运分析
+- 女命以官星为夫、食伤为子，注重婚姻家庭分析
+- 大运排列：男命阳年生人顺排、阴年生人逆排；女命相反
+请从以下方面指点迷津：
+1. 命格特征与性格特点
+2. 事业财运分析
+3. 感情婚姻运势
+4. 健康养生建议
+5. 适合佩戴的饰物、颜色、材质（基于喜用神五行）
+6. 适合发展的方位和地区（基于喜用神五行对应方位）
+7. 趋吉避凶的建议`;
 
   const completion = await deepseek.chat.completions.create({
     model: "deepseek-chat",
@@ -145,6 +159,47 @@ export async function chatWithAI(messages: { role: string; content: string }[]) 
     model: "deepseek-chat",
     messages: formattedMessages,
     max_tokens: 1500,
+    temperature: 0.85,
+  });
+
+  return completion.choices[0].message.content || "";
+}
+
+// 合婚解读
+export async function interpretHehun(maleBazi: any, femaleBazi: any, hehunResult: any) {
+  const prompt = `施主请看，此为合婚批算结果：
+
+男方八字：${maleBazi.bazi.join(" ")}
+男方日主：${maleBazi.riGan}（${maleBazi.bodyStrength}）
+男方五行：木${maleBazi.wuXing["木"]} 火${maleBazi.wuXing["火"]} 土${maleBazi.wuXing["土"]} 金${maleBazi.wuXing["金"]} 水${maleBazi.wuXing["水"]}
+男方喜用神：${maleBazi.yongShen.join(" ")}
+
+女方八字：${femaleBazi.bazi.join(" ")}
+女方日主：${femaleBazi.riGan}（${femaleBazi.bodyStrength}）
+女方五行：木${femaleBazi.wuXing["木"]} 火${femaleBazi.wuXing["火"]} 土${femaleBazi.wuXing["土"]} 金${femaleBazi.wuXing["金"]} 水${femaleBazi.wuXing["水"]}
+女方喜用神：${femaleBazi.yongShen.join(" ")}
+
+合婚评分：${hehunResult.score}分（${hehunResult.rating}）
+天干关系：${hehunResult.tianGanRelation.description}
+地支关系：${hehunResult.diZhiRelation.description}
+五行互补：${hehunResult.wuXingRelation.description}
+
+请道长为二位施主详解此段姻缘，从以下几个方面分析：
+1. 日主天干合婚之理
+2. 地支刑冲合害对婚姻的影响
+3. 五行互补程度
+4. 综合评价与相处建议
+5. 需要注意的问题及化解之道
+
+请以老道长的口吻，既专业又通俗地解读，字数控制在500字左右。`;
+
+  const completion = await deepseek.chat.completions.create({
+    model: "deepseek-chat",
+    messages: [
+      { role: "system", content: SYSTEM_PROMPT },
+      { role: "user", content: prompt },
+    ],
+    max_tokens: 2500,
     temperature: 0.85,
   });
 

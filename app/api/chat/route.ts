@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { interpretBazi, interpretGua, interpretFengshui, chatWithAI, translateToBaihua } from "@/lib/ai";
+import { interpretBazi, interpretGua, interpretFengshui, interpretHehun, chatWithAI, translateToBaihua } from "@/lib/ai";
 
 export async function POST(request: Request) {
   try {
@@ -20,6 +20,12 @@ export async function POST(request: Request) {
     // 风水解读
     if (body.type === "fengshui") {
       const interpretation = await interpretFengshui(body.data);
+      return NextResponse.json({ interpretation });
+    }
+
+    // 合婚解读
+    if (body.type === "hehun") {
+      const interpretation = await interpretHehun(body.data.maleBazi, body.data.femaleBazi, body.data.hehunResult);
       return NextResponse.json({ interpretation });
     }
 

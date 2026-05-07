@@ -36,6 +36,7 @@
 
 html {
   scroll-behavior: smooth;
+  font-size: 16px;
 }
 
 body {
@@ -45,6 +46,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   letter-spacing: 0.02em;
+  overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -60,7 +62,7 @@ h1, h2, h3, h4, h5, h6 {
   padding-right: env(safe-area-inset-right);
 }
 
-/* 古典边框样式 - 优化为更精致的效果 */
+/* 古典边框样式 */
 .border-classical {
   border: 1px solid rgba(201, 169, 110, 0.2);
   background: linear-gradient(
@@ -94,7 +96,7 @@ h1, h2, h3, h4, h5, h6 {
   background-clip: text;
 }
 
-/* 输入框样式 - 统一且精致 */
+/* 输入框样式 */
 input, select, textarea {
   transition: all 0.3s ease;
   font-family: 'LXGW WenKai', serif;
@@ -149,7 +151,7 @@ select {
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
 }
 
-/* 按钮样式 - 更精致的渐变和动画 */
+/* 按钮样式 */
 .btn-gold {
   background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, var(--gold-light) 100%);
   background-size: 200% 200%;
@@ -198,7 +200,7 @@ select {
   color: var(--gold-light);
 }
 
-/* 分隔线装饰 - 更精致 */
+/* 分隔线装饰 */
 .divider-ornament {
   position: relative;
   height: 1px;
@@ -243,7 +245,7 @@ select {
   font-size: 0.875rem;
 }
 
-/* 导航栏 - 统一样式 */
+/* 导航栏 */
 .nav-bar {
   position: sticky;
   top: 0;
@@ -290,8 +292,48 @@ select {
   50% { opacity: 0.6; }
 }
 
-/* 响应式优化 */
-@media (max-width: 640px) {
+/* ============================================
+   响应式断点设计
+   xs:  < 375px  (小屏手机)
+   sm:  375-639px (大屏手机)
+   md:  640-767px (竖屏平板)
+   lg:  768-1023px (横屏平板)
+   xl:  1024+ (桌面)
+   ============================================ */
+
+/* 小屏手机 (< 375px) */
+@media (max-width: 374px) {
+  html {
+    font-size: 14px;
+  }
+
+  .page-header {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .page-header-icon {
+    font-size: 1.75rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.25rem;
+  }
+
+  .page-header p {
+    font-size: 0.75rem;
+  }
+
+  .nav-bar-inner {
+    padding: 0.625rem 0.75rem;
+  }
+
+  .border-classical {
+    padding: 0.75rem;
+  }
+}
+
+/* 手机 (375px - 639px) */
+@media (min-width: 375px) and (max-width: 639px) {
   .page-header {
     padding: 1.5rem 1rem;
   }
@@ -305,8 +347,100 @@ select {
   }
 }
 
+/* 平板竖屏 (640px - 767px) */
+@media (min-width: 640px) and (max-width: 767px) {
+  .page-header h1 {
+    font-size: 1.75rem;
+  }
+}
+
+/* 平板横屏及以上 (768px+) */
+@media (min-width: 768px) {
+  .page-header {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .page-header-icon {
+    font-size: 3rem;
+  }
+
+  .page-header h1 {
+    font-size: 2rem;
+  }
+
+  .page-header p {
+    font-size: 1rem;
+  }
+}
+
+/* 桌面 (1024px+) */
 @media (min-width: 1024px) {
   .page-header h1 {
     font-size: 2.25rem;
+  }
+
+  .nav-bar-inner {
+    padding: 0.875rem 2rem;
+  }
+}
+
+/* 大屏桌面 (1280px+) */
+@media (min-width: 1280px) {
+  .nav-bar-inner {
+    max-width: 80rem;
+  }
+}
+
+/* 横屏适配 */
+@media (orientation: landscape) and (max-height: 500px) {
+  .page-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .page-header-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .page-header p {
+    font-size: 0.75rem;
+  }
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+  .card-hover:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .card-hover:active {
+    transform: scale(0.98);
+  }
+
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* 打印样式 */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .nav-bar, .btn-gold, .btn-outline-gold {
+    display: none;
+  }
+
+  .border-classical {
+    border-color: #ccc;
+    background: none;
   }
 }

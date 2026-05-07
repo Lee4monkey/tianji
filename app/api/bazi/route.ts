@@ -3,7 +3,7 @@ import { calculateBazi } from "@/lib/bazi";
 
 export async function POST(request: Request) {
   try {
-    const { year, month, day, hour } = await request.json();
+    const { year, month, day, hour, gender } = await request.json();
 
     // 验证输入
     if (!year || !month || !day || hour === undefined) {

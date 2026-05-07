@@ -20,6 +20,7 @@ const features = [
   { icon: "☷", title: "易经问卦", desc: "六十四卦，趋吉避凶", href: "/yijing" },
   { icon: "☶", title: "风水堪舆", desc: "藏风聚气，家宅平安", href: "/fengshui" },
   { icon: "☲", title: "问道天机", desc: "老道指点，答疑解惑", href: "/chat" },
+  { icon: "☯", title: "八字合婚", desc: "姻缘配对，天定良缘", href: "/hehun" },
 ];
 
 export default function AnimatedCover() {
@@ -113,15 +114,15 @@ export default function AnimatedCover() {
       </div>
 
       {/* 主内容 */}
-      <div className="relative z-10 text-center px-6 max-w-4xl mx-auto w-full">
+      <div className="relative z-10 text-center px-4 sm:px-6 max-w-4xl mx-auto w-full">
         {/* 标题区域 */}
         <motion.div
           initial={{ opacity: 0, y: -40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-6 sm:mb-8"
+          className="mb-4 sm:mb-6 md:mb-8"
         >
-          <h1 className="text-[14vmin] sm:text-[12vmin] md:text-[9rem] font-serif text-gold-gradient leading-none tracking-[0.15em]">
+          <h1 className="text-[12vmin] sm:text-[11vmin] md:text-[8rem] lg:text-[9rem] font-serif text-gold-gradient leading-none tracking-[0.12em] sm:tracking-[0.15em]">
             天机
           </h1>
         </motion.div>
@@ -130,13 +131,13 @@ export default function AnimatedCover() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8, duration: 1.2 }}
-          className="mb-10 sm:mb-14"
+          className="mb-8 sm:mb-10 md:mb-14"
         >
-          <p className="text-[3.5vmin] sm:text-[2.5vmin] md:text-xl text-gold/80 font-serif tracking-[0.8em]">
+          <p className="text-[3vmin] sm:text-[2.2vmin] md:text-lg lg:text-xl text-gold/80 font-serif tracking-[0.5em] sm:tracking-[0.8em]">
             不可泄漏
           </p>
           <motion.div
-            className="w-20 sm:w-28 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent mx-auto mt-5"
+            className="w-16 sm:w-24 md:w-28 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent mx-auto mt-4 sm:mt-5"
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ delay: 1.2, duration: 1, ease: "easeOut" }}
@@ -145,7 +146,7 @@ export default function AnimatedCover() {
 
         {/* 功能入口卡片 */}
         <motion.div
-          className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mb-10 sm:mb-14 max-w-3xl mx-auto"
+          className="grid grid-cols-2 md:grid-cols-5 gap-2 sm:gap-3 mb-8 sm:mb-10 md:mb-14 max-w-3xl mx-auto"
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.4, duration: 0.8, ease: "easeOut" }}
@@ -159,15 +160,15 @@ export default function AnimatedCover() {
             >
               <Link
                 href={feature.href}
-                className="group block p-4 sm:p-5 border border-gold/[0.15] hover:border-gold/50 bg-black/40 hover:bg-gold/[0.04] transition-all duration-500 backdrop-blur-sm"
+                className="group block p-3 sm:p-4 md:p-5 border border-gold/[0.15] hover:border-gold/50 bg-black/40 hover:bg-gold/[0.04] transition-all duration-500 backdrop-blur-sm"
               >
-                <div className="text-2xl sm:text-3xl mb-2 text-gold/70 group-hover:text-gold group-hover:scale-110 transition-all duration-300">
+                <div className="text-xl sm:text-2xl md:text-3xl mb-1.5 sm:mb-2 text-gold/70 group-hover:text-gold group-hover:scale-110 transition-all duration-300">
                   {feature.icon}
                 </div>
-                <h3 className="text-xs sm:text-sm font-serif text-gold/80 group-hover:text-gold transition-colors mb-0.5">
+                <h3 className="text-[11px] sm:text-xs md:text-sm font-serif text-gold/80 group-hover:text-gold transition-colors mb-0.5">
                   {feature.title}
                 </h3>
-                <p className="text-[10px] sm:text-xs text-gray-500 group-hover:text-gray-400 transition-colors">
+                <p className="text-[9px] sm:text-[10px] md:text-xs text-gray-500 group-hover:text-gray-400 transition-colors">
                   {feature.desc}
                 </p>
               </Link>
@@ -180,15 +181,15 @@ export default function AnimatedCover() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2.2, duration: 1.5 }}
-          className="text-gray-600 text-[10px] sm:text-xs tracking-wider"
+          className="text-gray-600 text-[9px] sm:text-[10px] md:text-xs tracking-wider"
         >
           <p className="mb-1.5 font-serif">周易 · 八卦 · 八字 · 风水</p>
           <p className="text-gray-700">仅供参考娱乐 · 请理性看待</p>
         </motion.div>
       </div>
 
-      {/* 底部渐变遮罩 - 调整高度避免遮挡内容 */}
-      <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-black to-transparent pointer-events-none" />
+      {/* 底部渐变遮罩 */}
+      <div className="absolute bottom-0 left-0 right-0 h-16 sm:h-20 bg-gradient-to-t from-black to-transparent pointer-events-none" />
     </div>
   );
 }

@@ -62,62 +62,64 @@ export default function FengshuiPage() {
         </div>
       </nav>
 
-      {/* 页面标题 */}
-      <motion.div
-        className="page-header"
-        initial={{ opacity: 0, y: -12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        <div className="page-header-icon">☶</div>
-        <h1>风水堪舆</h1>
-        <p>藏风聚气，趋吉避凶</p>
-        <div className="divider-ornament w-48 mx-auto mt-4" />
-      </motion.div>
-
-      {/* 表单 */}
-      <FengshuiForm onSubmit={handleSubmit} loading={loading} />
-
-      {/* 加载状态 */}
-      {loading && !result && (
+      <div className="max-w-3xl mx-auto px-4">
+        {/* 页面标题 */}
         <motion.div
-          className="text-center mt-8"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-        >
-          <div className="inline-block w-8 h-8 border-2 border-gold border-t-transparent rounded-full animate-spin" />
-          <p className="text-gold/80 mt-3 font-serif text-sm">勘察风水中...</p>
-        </motion.div>
-      )}
-
-      {/* 结果 */}
-      {result && !loading && (
-        <motion.div
-          className="result-section"
-          initial={{ opacity: 0, y: 16 }}
+          className="page-header"
+          initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <FengshuiResult result={result} aiInterpretation={aiInterpretation} />
+          <div className="page-header-icon">☶</div>
+          <h1>风水堪舆</h1>
+          <p>藏风聚气，趋吉避凶</p>
+          <div className="divider-ornament w-48 mx-auto mt-4" />
+        </motion.div>
 
+        {/* 表单 */}
+        <FengshuiForm onSubmit={handleSubmit} loading={loading} />
+
+        {/* 加载状态 */}
+        {loading && !result && (
           <motion.div
-            className="text-center mt-8 pb-8"
+            className="text-center mt-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
           >
-            <button
-              onClick={() => {
-                setResult(null);
-                setAiInterpretation("");
-              }}
-              className="btn-outline-gold px-6 py-2 font-serif text-sm"
-            >
-              重新勘察
-            </button>
+            <div className="inline-block w-8 h-8 border-2 border-gold border-t-transparent rounded-full animate-spin" />
+            <p className="text-gold/80 mt-3 font-serif text-sm">勘察风水中...</p>
           </motion.div>
-        </motion.div>
-      )}
+        )}
+
+        {/* 结果 */}
+        {result && !loading && (
+          <motion.div
+            className="result-section"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <FengshuiResult result={result} aiInterpretation={aiInterpretation} />
+
+            <motion.div
+              className="text-center mt-8 pb-8"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.8 }}
+            >
+              <button
+                onClick={() => {
+                  setResult(null);
+                  setAiInterpretation("");
+                }}
+                className="btn-outline-gold px-6 py-2 font-serif text-sm"
+              >
+                重新勘察
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </div>
     </div>
   );
 }

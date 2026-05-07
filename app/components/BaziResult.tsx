@@ -179,6 +179,60 @@ export default function BaziResult({ baziData, aiInterpretation }: BaziResultPro
         </div>
       </motion.div>
 
+      {/* 开运饰物 */}
+      {baziData.accessoryAdvice && baziData.accessoryAdvice.length > 0 && (
+        <motion.div variants={item} className="mb-5">
+          <h3 className="text-base font-serif text-gold mb-3 text-center tracking-wider">开运饰物</h3>
+          <div className="space-y-2 sm:space-y-3">
+            {baziData.accessoryAdvice.map((adv: any, idx: number) => (
+              <div key={idx} className="border-classical p-3 sm:p-4">
+                <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-2">
+                  {adv.items.map((item: string) => (
+                    <span key={item} className="px-2 py-0.5 text-[10px] sm:text-xs bg-gold/10 text-gold border border-gold/20">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-3 sm:gap-4 text-[10px] sm:text-xs text-gray-400">
+                  <span>颜色：<span className="text-gold/70">{adv.colors.join("、")}</span></span>
+                  <span>材质：<span className="text-gold/70">{adv.materials.join("、")}</span></span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      )}
+
+      {/* 发展方向 */}
+      {baziData.directionAdvice && baziData.directionAdvice.length > 0 && (
+        <motion.div variants={item} className="mb-5">
+          <h3 className="text-base font-serif text-gold mb-3 text-center tracking-wider">发展方向</h3>
+          <div className="space-y-2 sm:space-y-3">
+            {baziData.directionAdvice.map((adv: any, idx: number) => (
+              <div key={idx} className="border-classical p-3 sm:p-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mb-2">
+                  <div>
+                    <span className="text-gold/50 text-[10px] sm:text-xs">吉利方位：</span>
+                    <span className="text-white text-xs sm:text-sm">{adv.direction}</span>
+                  </div>
+                  <div>
+                    <span className="text-gold/50 text-[10px] sm:text-xs">适宜地区：</span>
+                    <span className="text-white text-xs sm:text-sm">{adv.regions.join("、")}</span>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                  {adv.career.map((c: string) => (
+                    <span key={c} className="px-2 py-0.5 text-[10px] sm:text-xs bg-gold/5 text-gold/70 border border-gold/10">
+                      {c}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      )}
+
       {/* AI解读 */}
       {aiInterpretation && (
         <motion.div variants={item}>

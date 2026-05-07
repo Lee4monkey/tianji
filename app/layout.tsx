@@ -36,7 +36,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-dvh bg-black text-gray-100 antialiased overflow-x-hidden font-wenkai">
+      <body className="min-h-dvh min-h-[100svh] bg-black text-gray-100 antialiased overflow-x-hidden font-wenkai">
         {children}
       </body>
     </html>

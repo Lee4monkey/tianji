@@ -215,6 +215,28 @@ export function calculateBazi(
     yongShen.push(riGanWuXing); // 同我
   }
 
+  // 根据喜用神推荐佩戴饰物
+  const accessories: Record<string, { items: string[]; colors: string[]; materials: string[] }> = {
+    木: { items: ["翡翠", "绿幽灵", "木质手串", "檀木佛珠"], colors: ["绿色", "青色"], materials: ["木质", "棉麻"] },
+    火: { items: ["红玛瑙", "紫水晶", "石榴石", "南红"], colors: ["红色", "紫色", "粉色"], materials: ["丝绸", "皮革"] },
+    土: { items: ["黄水晶", "琥珀", "蜜蜡", "虎眼石"], colors: ["黄色", "棕色", "米色"], materials: ["玉石", "陶瓷"] },
+    金: { items: ["白水晶", "银饰", "铂金", "珍珠"], colors: ["白色", "金色", "银色"], materials: ["金属", "水晶"] },
+    水: { items: ["黑曜石", "蓝宝石", "海蓝宝", "青金石"], colors: ["黑色", "蓝色", "深灰"], materials: ["琉璃", "玻璃"] },
+  };
+
+  // 根据喜用神推荐发展方向
+  const directions: Record<string, { regions: string[]; career: string[]; direction: string }> = {
+    木: { regions: ["华东地区", "江浙沪", "福建", "广东东部"], direction: "东方", career: ["教育", "文化", "出版", "园艺", "中医"] },
+    火: { regions: ["华南地区", "广东", "广西", "海南", "湖南"], direction: "南方", career: ["传媒", "互联网", "餐饮", "能源", "艺术"] },
+    土: { regions: ["中原地区", "河南", "陕西", "山西", "四川"], direction: "中央/西南/东北", career: ["房地产", "建筑", "农业", "矿业", "金融"] },
+    金: { regions: ["西北地区", "甘肃", "青海", "新疆", "西藏"], direction: "西方", career: ["法律", "金融", "机械", "珠宝", "军警"] },
+    水: { regions: ["华北地区", "北京", "天津", "山东", "东北三省"], direction: "北方", career: ["物流", "贸易", "旅游", "渔业", "传媒"] },
+  };
+
+  // 汇总喜用神对应的建议
+  const accessoryAdvice = yongShen.map((wx) => accessories[wx]).filter(Boolean);
+  const directionAdvice = yongShen.map((wx) => directions[wx]).filter(Boolean);
+
   return {
     bazi,
     pillars: {
@@ -228,6 +250,8 @@ export function calculateBazi(
     riGan,
     bodyStrength,
     yongShen,
+    accessoryAdvice,
+    directionAdvice,
     details: {
       yearGan: yearPillar[0],
       yearZhi: yearPillar[1],

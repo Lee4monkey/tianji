@@ -126,52 +126,53 @@ export default function YijingPage() {
         </div>
       </nav>
 
-      {/* 页面标题 */}
-      <motion.div
-        className="page-header"
-        initial={{ opacity: 0, y: -12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        <div className="page-header-icon">☰</div>
-        <h1>易经问卦</h1>
-        <p>心诚则灵，卦象指引</p>
-        <div className="divider-ornament w-48 mx-auto mt-4" />
-      </motion.div>
+      <div className="max-w-3xl mx-auto px-4">
+        {/* 页面标题 */}
+        <motion.div
+          className="page-header"
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div className="page-header-icon">☰</div>
+          <h1>易经问卦</h1>
+          <p>心诚则灵，卦象指引</p>
+          <div className="divider-ornament w-48 mx-auto mt-4" />
+        </motion.div>
 
-      {/* 起卦方式选择 */}
-      <motion.div
-        className="max-w-md mx-auto px-4 mb-5"
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-      >
-        <div className="text-gold/60 text-xs mb-2 text-center font-serif">选择起卦方式</div>
-        <div className="grid grid-cols-3 gap-2">
-          {methods.map(m => (
-            <button
-              key={m.id}
-              onClick={() => setMethod(m.id)}
-              className={`py-2.5 px-2 border transition-all text-center ${
-                method === m.id
-                  ? "border-gold bg-gold/8 text-gold"
-                  : "border-ink-border text-gray-400 hover:border-gold/40 hover:text-gold/60"
-              }`}
-            >
-              <div className="text-xs font-serif">{m.name}</div>
-              <div className="text-[10px] text-gray-500 mt-0.5">{m.desc}</div>
-            </button>
-          ))}
-        </div>
-      </motion.div>
+        {/* 起卦方式选择 */}
+        <motion.div
+          className="max-w-md mx-auto mb-5"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+        >
+          <div className="text-gold/60 text-xs mb-2 text-center font-serif">选择起卦方式</div>
+          <div className="grid grid-cols-3 gap-2">
+            {methods.map(m => (
+              <button
+                key={m.id}
+                onClick={() => setMethod(m.id)}
+                className={`py-2.5 px-2 border transition-all text-center ${
+                  method === m.id
+                    ? "border-gold bg-gold/8 text-gold"
+                    : "border-ink-border text-gray-400 hover:border-gold/40 hover:text-gold/60"
+                }`}
+              >
+                <div className="text-xs font-serif">{m.name}</div>
+                <div className="text-[10px] text-gray-500 mt-0.5">{m.desc}</div>
+              </button>
+            ))}
+          </div>
+        </motion.div>
 
-      {/* 问题输入 */}
-      <motion.div
-        className="max-w-md mx-auto px-4 mb-6"
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3 }}
-      >
+        {/* 问题输入 */}
+        <motion.div
+          className="max-w-md mx-auto mb-6"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+        >
         <div className="border-classical p-5">
           <form onSubmit={handleSubmit}>
             <div className="mb-3">
@@ -224,7 +225,7 @@ export default function YijingPage() {
       <AnimatePresence>
         {showProcess && process.length > 0 && (
           <motion.div
-            className="max-w-2xl mx-auto px-4 mb-6"
+            className="max-w-2xl mx-auto mb-6"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
@@ -270,7 +271,7 @@ export default function YijingPage() {
       {/* 卦象结果 */}
       {guaData && !loading && (
         <motion.div
-          className="max-w-2xl mx-auto px-4 pb-8"
+          className="max-w-2xl mx-auto pb-8"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
         >
@@ -349,6 +350,7 @@ export default function YijingPage() {
           </motion.div>
         </motion.div>
       )}
+      </div>
     </div>
   );
 }

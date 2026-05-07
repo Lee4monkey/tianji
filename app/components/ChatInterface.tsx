@@ -67,7 +67,7 @@ export default function ChatInterface({ initialMessage }: ChatInterfaceProps) {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-280px)] sm:h-[560px] border-classical">
+    <div className="flex flex-col h-[calc(100svh-260px)] sm:h-[calc(100svh-300px)] md:h-[560px] border-classical">
       {/* 聊天头部 */}
       <div className="px-4 py-3 border-b border-ink-border flex items-center gap-2.5">
         <div className="w-8 h-8 rounded-full bg-gold/10 flex items-center justify-center text-gold text-sm">
